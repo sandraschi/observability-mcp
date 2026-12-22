@@ -120,7 +120,8 @@ async def server_lifespan(mcp_instance: FastMCP):
     # Prometheus metrics server - optional, don't crash if port is taken
     prometheus_port = int(os.getenv("PROMETHEUS_PORT", "12009"))
     try:
-        start_http_server(prometheus_port)
+        # prometheus_client binds 0.0.0.0 by default, which makes Windows Firewall prompt.
+        start_http_server(prometheus_port, addr=os.getenv("PROMETHEUS_HOST", "127.0.0.1"))
         logger.info("Prometheus metrics server started", port=prometheus_port)
     except OSError as e:
         logger.warning(

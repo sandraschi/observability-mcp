@@ -9,6 +9,7 @@ services:
     ports:
       - "12009:12009"  # Process Prometheus /metrics (PROMETHEUS_PORT)
     environment:
+      - PROMETHEUS_HOST=0.0.0.0
       - PROMETHEUS_PORT=12009
       - MCP_PORT=12007
       - GRAFANA_URL=http://host.docker.internal:12000

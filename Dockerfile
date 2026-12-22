@@ -32,6 +32,7 @@ RUN mkdir -p /app/data && chmod 755 /app/data
 ENV MCP_DATA_DIR=/app/data
 
 # Expose Prometheus metrics port
+ENV PROMETHEUS_HOST=0.0.0.0
 EXPOSE 12009
 
 # Health check

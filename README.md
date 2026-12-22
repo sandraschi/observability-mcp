@@ -196,6 +196,8 @@ Add to your `claude_desktop_config.json`:
 ```bash
 # Prometheus metrics server port
 PROMETHEUS_PORT=12009
+# Bind address of that server (default 127.0.0.1; the Docker image sets 0.0.0.0)
+PROMETHEUS_HOST=127.0.0.1
 
 # Loki configuration
 LOKI_URL=http://127.0.0.1:12002
@@ -408,7 +410,7 @@ mypy src/
 docker build -t observability-mcp:dev -f Dockerfile.dev .
 
 # Run with hot reload
-docker run -p 12009:12009 -e PROMETHEUS_PORT=12009 -v $(pwd):/app observability-mcp:dev
+docker run -p 12009:12009 -e PROMETHEUS_PORT=12009 -e PROMETHEUS_HOST=0.0.0.0 -v $(pwd):/app observability-mcp:dev
 ```
 
 ---
